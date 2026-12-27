@@ -28,6 +28,7 @@
   <a href="#-key-features">Features</a> ·
   <a href="#-app-center--developer-ecosystem">App Center</a> ·
   <a href="#-quick-start">Quick Start</a> ·
+  <a href="#-faq">FAQ</a> ·
   <a href="#-download">Download</a> ·
   <a href="#-community--feedback">Community</a>
 </p>
@@ -120,45 +121,105 @@ Everything you need to develop and package custom apps lives in 👉 [**`docs/ap
 
 <table>
   <tr>
-    <td valign="top" width="62%">
-
-1. **First-Time Initialization**  
-   Launch the app and wait for the initial runtime environment setup to finish. You will be taken to the Home screen automatically.
-
-2. **Install & Launch AstrBot**  
-   On the AstrBot card, choose either **Online Install** (`在线安装`) or **Import Offline Package** (`导入离线包`). Once installed, tap to start AstrBot.
-
-3. **Open the WebUI**  
-   The app will jump to the WebUI automatically after startup. If it doesn't, tap **Open WebUI** (`打开 WebUI`) on the Home screen.
-
-4. **Configure LLMs & Platforms**  
-   Follow the official AstrBot documentation to connect your models and messaging platforms:  
-   👉 [**Connect Messaging Platforms \| AstrBot Docs**](https://docs.astrbot.app/platform/start.html)
-
-5. **Import Community Packages (Optional)**  
-   Obtain community-shared `.Astr` packages from the official community groups below and import them via the top-right button on the **App Center** card.
-
+    <td valign="middle" width="58%">
+      <h3>1. First-Time Initialization</h3>
+      <p>Install and launch the app, then wait for the initial runtime environment setup to finish. You will be taken to the Home screen automatically.</p>
     </td>
-    <td align="center" valign="middle" width="38%">
-      <img src="docs/images/screenshot-first-install.jpg" alt="First-launch Home Screen" width="240" /><br />
-      <sub>First launch: Online Install or Import Offline Package</sub>
+    <td align="center" valign="middle" width="42%">
+      <img src="docs/images/quickstart-step1-init.jpg" alt="Initial Environment Preparation" width="240" />
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle" width="58%">
+      <h3>2. Install &amp; Launch AstrBot</h3>
+      <p>On the Home screen's AstrBot card, choose either <strong>Online Install</strong> (<code>在线安装</code>) or <strong>Import Offline Package</strong> (<code>导入离线包</code>). Once installed, tap to start AstrBot.</p>
+    </td>
+    <td align="center" valign="middle" width="42%">
+      <img src="docs/images/quickstart-step2-install.jpg" alt="Online Install or Import Offline Package" width="240" />
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle" width="58%">
+      <h3>3. Sign In to the WebUI</h3>
+      <p>The app jumps to the built-in WebUI automatically after AstrBot starts. If it doesn't, tap <strong>Open WebUI</strong> (<code>打开 WebUI</code>) on the Home screen.</p>
+      <p>🔑 <strong>Default Credentials</strong>: Both the initial username and password are <code>astrbot</code>. Please change your password after the first login.</p>
+    </td>
+    <td align="center" valign="middle" width="42%">
+      <img src="docs/images/quickstart-step3-webui.jpg" alt="AstrBot WebUI Login Screen" width="240" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <h3>4. Configure LLMs &amp; Messaging Platforms</h3>
+      <p>Once signed in, follow the official AstrBot guide to configure your models and messaging platforms: 👉 <a href="https://docs.astrbot.app/platform/start.html"><strong>Connect Messaging Platforms | AstrBot Docs</strong></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <h3>5. Import Community Packages (Optional)</h3>
+      <p>Obtain community-shared <code>.Astr</code> packages from the official community groups below and import them via the top-right button on the <strong>App Center</strong> card.</p>
     </td>
   </tr>
 </table>
 
-<details>
-<summary><b>💡 Tips &amp; FAQ (Click to expand)</b></summary>
+---
 
-- **How do I keep services running reliably in the background?**  
-  Grant **Notification** permission and enable **Battery Optimization Exemption** in `Settings → Battery Optimization Exemption`. Do not swipe away the persistent foreground notification while running.
-- **Slow downloads during Online Install?**  
-  Switch PyPI and Ubuntu ports mirrors under `Settings → Dependency Sources`, or use the **Import Offline Package** option on the Home screen.
-- **How do I back up or restore AstrBot data?**  
-  Go to `Settings → AstrBot Management` to back up, restore data, or reset the runtime environment.
-- **How do I edit files inside the Ubuntu container?**  
-  Open `Settings → File System` to mount the Ubuntu filesystem into Android's system Files app sidebar.
-- **Something went wrong — how do I troubleshoot?**  
-  Run `Settings → Self-Diagnostics` first, or check live logs in the **Terminal** tab before asking for help in the community groups or GitHub Issues.
+## ❓ FAQ
+
+<details>
+<summary><b>📱 App Usage, Background Persistence &amp; Troubleshooting (Click to expand)</b></summary>
+
+#### 1. How do I keep the bot running reliably in the background?
+In addition to granting Notification permission (do not dismiss the persistent foreground notification) and enabling `Settings → Battery Optimization Exemption`, we strongly recommend these Android system tweaks:
+1. **Auto-Start & Notifications**: Enable **Auto-Start** and confirm **Notifications** are allowed in Android's App Info page.
+2. **Lock in Recent Tasks**: Open Android's **Recent Apps / Task Switcher** screen and **lock** the app so it won't be cleared by one-tap cleanup.
+3. **Disable Battery Saver**: Turn off system Power Saving / Battery Saver mode.
+4. **Developer Options → Background Process Limit**: Set to **Standard limit** or **At most 4 processes** (or higher).
+5. **Developer Options → Disable Child Process Restrictions**: Enable this toggle to prevent Android 12+ from killing container child processes.
+
+#### 2. Forgot WebUI username or password?
+Tap the `...` menu in the top-right corner of the **AstrBot** card on the Home screen to **View Username** (`查看用户名`) or **Reset Dashboard Password** (`重置面板密码`). The same menu also lets you switch versions, change the listening port, or uninstall AstrBot.
+
+<p>
+  <img src="docs/images/faq-astrbot-menu.jpg" alt="AstrBot Card Menu" width="260" />
+</p>
+
+#### 3. Built-in WebUI won't scroll, looks clipped, or feels laggy?
+Tap the `...` menu in the top-right corner of the **Web** tab and select **Open in Browser** (`在浏览器中打开`) to use your phone's external browser instead.
+
+#### 4. Slow downloads during Online Install?
+Switch PyPI and Ubuntu ports mirrors under `Settings → Dependency Sources`, or download an offline package and choose **Import Offline Package** on the Home screen.
+
+#### 5. How do I back up data or edit container files?
+- **Backup & Restore**: Go to `Settings → AstrBot Management` to back up, restore data, or reset the environment.
+- **Container Files**: Open `Settings → File System` to mount the Ubuntu filesystem into Android's system Files app sidebar.
+
+#### 6. Something went wrong or the bot isn't replying?
+Run `Settings → Self-Diagnostics` first to inspect the environment, AstrBot status, adapter client connections, and default model configuration, or check live logs in the **Terminal** tab before asking for help in our community groups or GitHub Issues.
+
+</details>
+
+<details>
+<summary><b>🤖 AstrBot Usage &amp; Configuration Tips (Click to expand)</b></summary>
+
+#### 1. How do I install AstrBot plugins?
+Open the AstrBot WebUI, tap the top-left navigation menu, and go to **Plugins → Plugin Marketplace** (`插件 → 插件市场`) to browse and install plugins. If the marketplace fails to load, a network proxy may be required.
+
+#### 2. How do I reset a conversation / clear memory?
+Send `/reset` directly to your bot to clear the current conversation memory.
+> Note: If you customized the wake prefix in settings, replace `/` with your configured wake prefix.
+
+#### 3. How do I edit or switch personas (characters)?
+In the WebUI, go to **Configuration → AI → Persona → Select Persona** (`配置文件 → AI → 人格 → 选择人格`), make your changes, and click **Save** to apply.
+> 💡 **Avoid Persona Mixing**: Editing or switching a persona **does not clear existing conversation memory**. Leftover memory from the previous persona may cause the bot to mix personalities — send `/reset` after switching if you want a clean slate.
+
+#### 4. How do I configure the whitelist (access control)?
+In the WebUI, go to **Configuration → Access Control → Whitelist** (`配置文件 → 访问控制 → 白名单`):
+- **Group chats**: Enter the **QQ Group ID** directly to allow the entire group.
+- **Private chats**: Do **not** enter a raw QQ number — enter the session's **UMO ID** instead. Send `/sid` to the bot to query the current session's UMO.
+
+#### 5. What else can AstrBot do?
+AstrBot has a rich plugin ecosystem supporting creative capabilities such as singing, voice messages, sticker replies, proactive posts, browsing communities, and much more. Explore the Plugin Marketplace or join our official groups to discover and share setups!
 
 </details>
 
